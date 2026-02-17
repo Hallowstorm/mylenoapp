@@ -1,112 +1,235 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-         <link rel="stylesheet" href="styles.css">
+    <title>Screenshots | Leno App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <style>
+        /* --- FUTURISTIC BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Open Sans', sans-serif; 
+            line-height: 1.6; 
+            color: #333; 
+            background: radial-gradient(circle at top right, #ffffff, #f0f7ff); 
+            overflow-x: hidden; 
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+        
+        .btn { 
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white; padding: 0.8rem 1.8rem; border-radius: 50px; 
+            text-decoration: none; font-weight: 600; transition: 0.4s; 
+            display: inline-block; border: none; box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+        }
+        .btn:hover { transform: scale(1.1) translateY(-2px); box-shadow: 0 6px 20px rgba(79, 172, 254, 0.5); }
+
+        /* --- NAVBAR (STABLE & NO GLITCH) --- */
+        .navbar {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(15px);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .navbar__container { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+        .navbar__logo img { height: 40px; }
+        #menu-toggle { position: absolute; opacity: 0; pointer-events: none; }
+
+        /* Desktop Menu */
+        .navbar__menu-list { display: flex; list-style: none; gap: 25px; align-items: center; }
+        .navbar__menu-link { text-decoration: none; color: #333; font-weight: 600; transition: 0.3s; }
+        .navbar__menu-link:hover { color: #4facfe; }
+
+        /* Mobile Hamburger */
+        .navbar__mobile-menu { display: none; cursor: pointer; position: relative; width: 30px; height: 20px; z-index: 3000; }
+        .navbar__mobile-menu span { display: block; width: 100%; height: 3px; background: #333; border-radius: 5px; transition: 0.3s; position: absolute; }
+        .navbar__mobile-menu span:nth-child(1) { top: 0; }
+        .navbar__mobile-menu span:nth-child(2) { top: 9px; }
+        .navbar__mobile-menu span:nth-child(3) { top: 18px; }
+
+        #menu-toggle:checked + .navbar__mobile-menu span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+        #menu-toggle:checked + .navbar__mobile-menu span:nth-child(2) { opacity: 0; }
+        #menu-toggle:checked + .navbar__mobile-menu span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+        .navbar__mobile-menu-items {
+            display: flex; position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background: white; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 2500; opacity: 0; visibility: hidden; transform: scale(0.8); transition: 0.4s;
+        }
+        #menu-toggle:checked ~ .navbar__mobile-menu-items { opacity: 1; visibility: visible; transform: scale(1); }
+
+        /* --- SCREENSHOTS SECTION --- */
+        .screenshots { padding: 8rem 0; text-align: center; }
+        .screenshots__title { 
+            font-size: 3rem; font-weight: 800; margin-bottom: 3rem; 
+            background: linear-gradient(to right, #333, #4facfe);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .screenshots__images {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            perspective: 1000px;
+        }
+
+        .screenshots__card {
+            position: relative;
+            border-radius: 25px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .screenshots__card img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: 0.6s ease;
+        }
+
+        /* ZOOM IN EFFECT */
+        .screenshots__card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 25px 50px rgba(79, 172, 254, 0.2);
+        }
+
+        .screenshots__card:hover img {
+            transform: scale(1.15); /* Always Zoomed */
+            filter: brightness(1.1);
+        }
+
+        .screenshots__overlay {
+            position: absolute;
+            bottom: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(transparent, rgba(79, 172, 254, 0.6));
+            opacity: 0; transition: 0.3s;
+            display: flex; align-items: flex-end; justify-content: center;
+            padding-bottom: 2rem;
+        }
+        .screenshots__card:hover .screenshots__overlay { opacity: 1; }
+
+        /* --- FOOTER --- */
+        .footer { padding: 5rem 0; background: #0b1120; color: white; margin-top: 5rem; }
+        .footer__container { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; }
+        .footer__title { font-size: 1.5rem; margin-bottom: 1.5rem; color: #4facfe; }
+        .footer__description { color: #cbd5e1; font-size: 0.95rem; }
+        .footer__links-list { list-style: none; }
+        .footer__links-link { color: #94a3b8; text-decoration: none; transition: 0.3s; display: block; margin-bottom: 0.5rem; }
+        .footer__links-link:hover { color: #4facfe; padding-left: 8px; }
+        .footer__social { display: flex; gap: 1.5rem; }
+        .footer__social-link { color: white; transition: 0.3s; }
+        .footer__social-link:hover { color: #4facfe; transform: translateY(-5px) scale(1.2); }
+
+        @media (max-width: 768px) {
+            .navbar__menu { display: none; }
+            .navbar__mobile-menu { display: block; }
+            .footer__container { grid-template-columns: 1fr; text-align: center; }
+            .footer__social { justify-content: center; }
+            .screenshots__title { font-size: 2.2rem; }
+        }
+    </style>
 </head>
 <body>
- <nav class="navbar">
-  <div class="navbar__container container">
-    <div class="navbar__logo">
-      <a href="index.html">
-        <img src="images/logo.png" alt="Logo">
-      </a>
-    </div>
 
-    <input type="checkbox" id="menu-toggle" class="navbar__checkbox">
-
-    <label for="menu-toggle" class="navbar__mobile-menu">
-      <i class="fas fa-bars fa-2x"></i>
-    </label>
-
-    <div class="navbar__menu">
-      <ul class="navbar__menu-list">
-        <li><a href="index.html" class="navbar__menu-link">Home</a></li>
-        <li><a href="features.html" class="navbar__menu-link">Features</a></li>
-        <li><a href="details.html" class="navbar__menu-link">Details</a></li>
-        <li><a href="screenshots.html" class="navbar__menu-link">Screenshots</a></li>
-        <li><a href="download.html" class="navbar__menu-link btn">Download</a></li>
-      </ul>
-    </div>
-
-    <div class="navbar__mobile-menu-items">
-      <ul class="navbar__mobile-menu-list">
-        <li><a href="index.html" class="navbar__mobile-menu-link">Home</a></li>
-        <li><a href="features.html" class="navbar__mobile-menu-link">Features</a></li>
-        <li><a href="details.html" class="navbar__mobile-menu-link">Details</a></li>
-        <li><a href="screenshots.html" class="navbar__mobile-menu-link">Screenshots</a></li>
-        <li><a href="download.html" class="navbar__mobile-menu-link btn">Download</a></li>
-      </ul>
-    </div>
-  </div>
-</nav>
-     <section class="screenshots" id="screenshots">
-      <div class="screenshots__container container">
-        <div class="screenshots__content">
-          <h2 class="screenshots__title">Screenshots</h2>
-          <div class="screenshots__images">
-            <img src="download (26).jpg" alt="Screenshot" />
-            <img src="download (27).jpg" alt="Screenshot" />
-            <img src="download (28).jpg" alt="Screenshot" />
-            <img src="download (29).jpg" alt="Screenshot" />
-            <img src="Office cat man 😼.jpg" alt="Screenshot" />
-          </div>
+<nav class="navbar">
+    <div class="navbar__container container">
+        <div class="navbar__logo">
+            <a href="index.html"><img src="images/logo.png" alt="Logo"></a>
         </div>
-      </div>
-    </section>
+
+        <input type="checkbox" id="menu-toggle">
+
+        <label for="menu-toggle" class="navbar__mobile-menu">
+            <span></span><span></span><span></span>
+        </label>
+
+        <div class="navbar__mobile-menu-items">
+            <ul style="list-style:none; text-align:center">
+                <li><a href="index.html" class="navbar__mobile-menu-link" style="text-decoration:none; color:#333; font-size:2rem; font-weight:700; display:block; margin:1rem">Home</a></li>
+                <li><a href="features.html" class="navbar__mobile-menu-link" style="text-decoration:none; color:#333; font-size:2rem; font-weight:700; display:block; margin:1rem">Features</a></li>
+                <li><a href="details.html" class="navbar__mobile-menu-link" style="text-decoration:none; color:#333; font-size:2rem; font-weight:700; display:block; margin:1rem">Details</a></li>
+                <li><a href="screenshots.html" class="navbar__mobile-menu-link" style="text-decoration:none; color:#333; font-size:2rem; font-weight:700; display:block; margin:1rem">Screenshots</a></li>
+                <li><a href="download.html" class="btn" style="margin-top:1rem">Download</a></li>
+            </ul>
+        </div>
+
+        <div class="navbar__menu">
+            <ul class="navbar__menu-list">
+                <li><a href="index.html" class="navbar__menu-link">Home</a></li>
+                <li><a href="features.html" class="navbar__menu-link">Features</a></li>
+                <li><a href="details.html" class="navbar__menu-link">Details</a></li>
+                <li><a href="screenshots.html" class="navbar__menu-link">Screenshots</a></li>
+                <li><a href="download.html" class="navbar__menu-link btn">Download</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="screenshots" id="screenshots">
+    <div class="screenshots__container container">
+        <h2 class="screenshots__title">App Interface</h2>
+        
+        <div class="screenshots__images">
+            <div class="screenshots__card">
+                <img src="download (26).jpg" alt="Interface 1" />
+                <div class="screenshots__overlay"><i class="fas fa-search-plus fa-2x" style="color:white"></i></div>
+            </div>
+            <div class="screenshots__card">
+                <img src="download (27).jpg" alt="Interface 2" />
+                <div class="screenshots__overlay"><i class="fas fa-search-plus fa-2x" style="color:white"></i></div>
+            </div>
+            <div class="screenshots__card">
+                <img src="download (28).jpg" alt="Interface 3" />
+                <div class="screenshots__overlay"><i class="fas fa-search-plus fa-2x" style="color:white"></i></div>
+            </div>
+            <div class="screenshots__card">
+                <img src="download (29).jpg" alt="Interface 4" />
+                <div class="screenshots__overlay"><i class="fas fa-search-plus fa-2x" style="color:white"></i></div>
+            </div>
+            <div class="screenshots__card">
+                <img src="Office cat man 😼.jpg" alt="Interface 5" />
+                <div class="screenshots__overlay"><i class="fas fa-search-plus fa-2x" style="color:white"></i></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer__container container">
+        <div class="footer__about">
+            <h4 class="footer__title">Leno App</h4>
+            <p class="footer__description">Redefining productivity with a futuristic interface. Set your goals, track your path, and reach new heights.</p>
+        </div>
+
+        <div class="footer__links">
+            <h4 class="footer__title">Navigation</h4>
+            <ul class="footer__links-list">
+                <li><a href="index.html" class="footer__links-link">Home</a></li>
+                <li><a href="features.html" class="footer__links-link">Features</a></li>
+                <li><a href="screenshots.html" class="footer__links-link">Preview</a></li>
+                <li><a href="download.html" class="footer__links-link">Download</a></li>
+            </ul>
+        </div>
+
+        <div class="footer__social">
+            <a href="#" class="footer__social-link"><i class="fa-brands fa-youtube fa-2x"></i></a>
+            <a href="#" class="footer__social-link"><i class="fa-brands fa-twitter fa-2x"></i></a>
+            <a href="#" class="footer__social-link"><i class="fa-brands fa-instagram fa-2x"></i></a>
+            <a href="#" class="footer__social-link"><i class="fa-brands fa-facebook fa-2x"></i></a>
+        </div>
+    </div>
+</footer>
 
 </body>
 </html>
-   <footer class="footer">
-  <div class="footer__container container">
-    <div class="footer__about">
-      <h4 class="footer__title">About Leno</h4>
-      <p class="footer__description">
-        Leno is a mobile app that helps you stay focused and improve your
-        productivity. The app provides you with tools to set goals, track
-        your progress, and maintain a healthy work-life balance.
-      </p>
-    </div>
-
-    <div class="footer__links">
-      <h4 class="footer__title">Quick Links</h4>
-      <ul class="footer__links-list">
-        <li class="footer__links-item">
-          <a href="index.html" class="footer__links-link"> Home </a>
-        </li>
-        <li class="footer__links-item">
-          <a href="features.html" class="footer__links-link"> Features </a>
-        </li>
-        <li class="footer__links-item">
-          <a href="screenshots.html" class="footer__links-link"> Preview </a>
-        </li>
-        <li class="footer__links-item">
-          <a href="details.html" class="footer__links-link"> Details </a>
-        </li>
-        <li class="footer__links-item">
-          <a href="download.html" class="footer__links-link"> Download </a>
-        </li>
-      </ul>
-    </div>
-
-    <div class="footer__social">
-      <a href="https://youtube.com/lenoapp" class="footer__social-link" target="_blank" rel="noopener noreferrer">
-        <i class="fa-brands fa-youtube fa-3x"></i>
-      </a>
-      <a href="https://twitter.com/lenoapp" class="footer__social-link" target="_blank" rel="noopener noreferrer">
-        <i class="fa-brands fa-twitter fa-3x"></i>
-      </a>
-      <a href="https://instagram.com/lenoapp" class="footer__social-link" target="_blank" rel="noopener noreferrer">
-        <i class="fa-brands fa-instagram fa-3x"></i>
-      </a>
-      <a href="https://facebook/company/lenoapp" class="footer__social-link" target="_blank" rel="noopener noreferrer">
-        <i class="fa-brands fa-facebook fa-3x"></i>
-      </a>
-    </div>
-  </div>
-</footer>
-    
-
-     

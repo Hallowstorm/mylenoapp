@@ -59,7 +59,7 @@ img {
   max-height: 500px; /* Or whatever height your menu needs */
   transform: translateX(0); /* If you're using the sliding effect */
 }
-
+     
 /* Hide the actual checkbox */
 .navbar__checkbox {
   display: none;
@@ -935,4 +935,39 @@ img {
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 5; /* Makes sure it's on top */
+}
+/* Hide the mobile menu items by default */
+.navbar__mobile-menu-items {
+    position: fixed;
+    top: 0;
+    left: -100%; /* Start off-screen */
+    width: 250px;
+    height: 100%;
+    background-color: #fff;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.2);
+    transition: 0.3s ease-in-out;
+    z-index: 1000;
+    padding-top: 60px;
+}
+
+/* Show the menu when the hidden checkbox is checked */
+.navbar__checkbox:checked ~ .navbar__mobile-menu-items {
+    left: 0; /* Slide into view */
+}
+
+/* Hide the checkbox itself */
+.navbar__checkbox {
+    display: none;
+}
+
+/* Ensure the hamburger icon is visible on mobile */
+@media (max-width: 768px) {
+    .navbar__menu {
+        display: none; /* Hide desktop menu */
+    }
+    
+    .navbar__mobile-menu {
+        display: block;
+        cursor: pointer;
+    }
 }

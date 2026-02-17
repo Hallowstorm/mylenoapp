@@ -1,21 +1,27 @@
- document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', function () {
   /**
    * VIDEO MODAL LOGIC
-   * Fixed: Uses local video methods instead of iframe source swapping
+   * Handles opening/closing the modal and stopping the video.
    */
   const videoButton = document.querySelector('#videoButton');
   const videoModal = document.querySelector('#videoModal');
   const videoPlayer = document.querySelector('#videoPlayer');
   const closeButton = document.querySelector('.modal__close-button');
 
-  if (videoButton && videoModal) {
-    videoButton.addEventListener('click', () => {
+  if (videoButton && videoModal && videoPlayer) {
+    const originalSrc = videoPlayer.src; // Store original src if it's an iframe
+
+    const openModal = () => {
       videoModal.style.display = 'block';
-      // If using <video> tag, use .play(). If <iframe>, use .src
       if (videoPlayer.tagName === 'VIDEO') {
         videoPlayer.play();
+      } else if (videoPlayer.tagName === 'IFRAME') {
+        // Appends autoplay if it's a YouTube/Vimeo link
+        videoPlayer.src = originalSrc.includes('?') 
+          ? `${originalSrc}&autoplay=1` 
+          : `${originalSrc}?autoplay=1`;
       }
-    });
+    };
 
     const closeModal = () => {
       videoModal.style.display = 'none';
@@ -23,40 +29,35 @@
         videoPlayer.pause();
         videoPlayer.currentTime = 0;
       } else {
-        videoPlayer.src = ""; // Resets if it's an iframe
+        videoPlayer.src = originalSrc; // Reset src to stop playback
       }
     };
 
+    videoButton.addEventListener('click', openModal);
     closeButton.addEventListener('click', closeModal);
 
-    window.addEventListener('click', (event) => {
-      if (event.target == videoModal) {
-        closeModal();
-      }
-    });
+    // Close on outside click or Escape key
+    window.addEventListener('click', (e) => { if (e.target == videoModal) closeModal(); });
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
   }
 
   /**
-   * NAVBAR SCROLL LOGIC
-   * Optimized for absolute/fixed positioning transitions
+   * NAVBAR & MOBILE MENU LOGIC
    */
   const navbar = document.querySelector('.navbar');
+  const navCheckbox = document.querySelector('#menu-toggle');
+  const mobileLinks = document.querySelectorAll('.navbar__mobile-menu-link, .navbar__menu-link');
 
-  window.addEventListener('scroll', function () {
-    if (window.scrollY > 50) { // Added a small buffer
+  // 1. Scroll Effect
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
       navbar.classList.add('navbar--scroll');
     } else {
       navbar.classList.remove('navbar--scroll');
     }
   });
 
-  /**
-   * ACCESSIBILITY FIX
-   * Closes CSS hamburger menu when a link is clicked
-   */
-  const navCheckbox = document.querySelector('#menu-toggle');
-  const mobileLinks = document.querySelectorAll('.navbar__mobile-menu-link');
-
+  // 2. Auto-close mobile menu on link click
   mobileLinks.forEach(link => {
     link.addEventListener('click', () => {
       if (navCheckbox) navCheckbox.checked = false;

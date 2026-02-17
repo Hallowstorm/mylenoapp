@@ -1,177 +1,396 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
-  <head>
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
-    <link rel="stylesheet" href="styles.css" />
-    <link rel="icon" href="./images/favicon.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
     <title>Leno App | Health & Productivity</title>
-  </head>
-  <body>
+
+    <style>
+        /* Global Styles */
+        :root {
+            --primary-color: #00f2fe;
+            --secondary-color: #4facfe;
+            --dark-bg: #0a0a0a;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Open Sans", sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        /* Navigation & Hamburger Logic */
+        .navbar {
+            background: #fff;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .navbar__container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar__logo img {
+            height: 40px;
+        }
+
+        .navbar__menu-list {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .navbar__menu-link {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .navbar__menu-link:hover {
+            color: var(--secondary-color);
+        }
+
+        /* The Checkbox Hack */
+        #menu-toggle { display: none; }
+
+        /* Hero Section */
+        .hero {
+            padding: 4rem 0;
+            background: #f9fafb;
+        }
+
+        .hero__container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .hero__title {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero__title--primary {
+            color: var(--secondary-color);
+        }
+
+        .hero__description {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: #666;
+        }
+
+        .hero__buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .hero__button {
+            background: #333;
+            color: #fff;
+        }
+
+        .hero__image img {
+            width: 100%;
+            border-radius: 20px;
+        }
+
+        /* --- THE ZOOM VIDEO SECTION --- */
+        .video-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 5rem 0;
+            background: var(--dark-bg);
+        }
+
+        .video-container {
+            position: relative;
+            width: 90%;
+            max-width: 800px;
+            cursor: pointer;
+            overflow: hidden;
+            border-radius: 30px;
+            box-shadow: 0 0 50px rgba(0, 242, 254, 0.2);
+        }
+
+        video {
+            width: 100%;
+            display: block;
+            transition: transform 1.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+            opacity: 0.6;
+        }
+
+        .play-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+            transition: opacity 0.5s, transform 0.5s;
+        }
+
+        .glow-ring {
+            position: absolute;
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: rgba(0, 242, 254, 0.3);
+            filter: blur(25px);
+            animation: pulseGlow 2s infinite ease-in-out;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(0.9); opacity: 0.3; }
+            50% { transform: scale(1.3); opacity: 0.7; }
+        }
+
+        .play-button {
+            width: 90px;
+            height: 90px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .play-triangle {
+            width: 0; height: 0;
+            border-top: 15px solid transparent;
+            border-bottom: 15px solid transparent;
+            border-left: 25px solid #fff;
+            margin-left: 5px;
+        }
+
+        /* Play State Features */
+        .video-container.is-playing .play-overlay {
+            opacity: 0;
+            transform: scale(1.4);
+            pointer-events: none;
+        }
+
+        .video-container.is-playing video {
+            transform: scale(1.15); /* Always Zoom In */
+            opacity: 1;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 4rem 0;
+            background: #fff;
+            border-top: 1px solid #eee;
+        }
+
+        .footer__container {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .footer__title { margin-bottom: 1.5rem; }
+        .footer__links-list { list-style: none; }
+        .footer__links-item { margin-bottom: 0.5rem; }
+        .footer__links-link { text-decoration: none; color: #666; }
+        .footer__social { display: flex; gap: 1rem; margin-top: 1rem; }
+
+        /* Mobile Adjustments & Hamburger */
+        @media (max-width: 768px) {
+            .hero__container { grid-template-columns: 1fr; text-align: center; }
+            .hero__buttons { justify-content: center; }
+            .footer__container { grid-template-columns: 1fr; text-align: center; }
+            .footer__social { justify-content: center; }
+
+            /* Hamburger Menu Design */
+            .hamburger {
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+                cursor: pointer;
+                z-index: 1001;
+            }
+
+            .hamburger span {
+                width: 28px;
+                height: 3px;
+                background: #333;
+                border-radius: 5px;
+                transition: 0.3s;
+            }
+
+            .navbar__menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                height: 100vh;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(10px);
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: 0.5s cubic-bezier(0.77,0.2,0.05,1.0);
+                transform: scale(0.8); /* Pre-zoom state */
+                opacity: 0;
+            }
+
+            .navbar__menu-list { flex-direction: column; gap: 2rem; }
+            .navbar__menu-link { font-size: 1.8rem; }
+
+            /* Checkbox logic to open menu */
+            #menu-toggle:checked ~ .navbar__menu {
+                right: 0;
+                transform: scale(1); /* Zoom-in effect */
+                opacity: 1;
+            }
+
+            #menu-toggle:checked ~ .hamburger span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+            #menu-toggle:checked ~ .hamburger span:nth-child(2) { opacity: 0; }
+            #menu-toggle:checked ~ .hamburger span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+        }
+    </style>
+</head>
+<body>
+
     <nav class="navbar">
-  <div class="navbar__container container">
-    <div class="navbar__logo">
-      <a href="index.html">
-        <img src="Screenshot 2026-02-16 122922.png" alt="Logo">
-      </a>
-    </div>
+        <div class="navbar__container container">
+            <div class="navbar__logo">
+                <a href="index.html">
+                    <img src="Screenshot 2026-02-16 122922.png" alt="Logo">
+                </a>
+            </div>
 
-    <input type="checkbox" id="menu-toggle" class="navbar__checkbox">
+            <input type="checkbox" id="menu-toggle">
+            <label for="menu-toggle" class="hamburger">
+                <span></span><span></span><span></span>
+            </label>
 
-    <label for="menu-toggle" class="navbar__mobile-menu">
-      <i class="fas fa-bars fa-2x"></i>
-    </label>
-
-    <div class="navbar__menu">
-      <ul class="navbar__menu-list">
-        <li><a href="index.html" class="navbar__menu-link">Home</a></li>
-        <li><a href="features.html" class="navbar__menu-link">Features</a></li>
-        <li><a href="details.html" class="navbar__menu-link">Details</a></li>
-        <li><a href="screenshots.html" class="navbar__menu-link">Screenshots</a></li>
-        <li><a href="download.html" class="navbar__menu-link btn">Download</a></li>
-      </ul>
-    </div>
-
-    <div class="navbar__mobile-menu-items">
-      <ul class="navbar__mobile-menu-list">
-        <li><a href="index.html" class="navbar__mobile-menu-link">Home</a></li>
-        <li><a href="features.html" class="navbar__mobile-menu-link">Features</a></li>
-        <li><a href="details.html" class="navbar__mobile-menu-link">Details</a></li>
-        <li><a href="screenshots.html" class="navbar__mobile-menu-link">Screenshots</a></li>
-        <li><a href="download.html" class="navbar__mobile-menu-link btn">Download</a></li>
-      </ul>
-    </div>
-  </div>
-</nav>
+            <div class="navbar__menu">
+                <ul class="navbar__menu-list">
+                    <li><a href="index.html" class="navbar__menu-link">Home</a></li>
+                    <li><a href="features.html" class="navbar__menu-link">Features</a></li>
+                    <li><a href="details.html" class="navbar__menu-link">Details</a></li>
+                     <li><a href="testimonials.html" class="footer__links-link">Success Stories</a></li>
+                    <li><a href="screenshots.html" class="navbar__menu-link">Screenshots</a></li>
+                    <li><a href="download.html" class="navbar__menu-link btn">Download</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
 
     <header class="hero">
-      <div class="hero__container container">
-        <div class="hero__content">
-          <h1 class="hero__title">
-            Your
-            <span class="hero__title--primary">productivity</span> assistant
-          </h1>
-          <p class="hero__description">
-            Boost your productivity and improve your health with Leno - the
-            all-in-one app for developers and creators.
-          </p>
-          <div class="hero__buttons">
-            <a href="https://www.apple.com" class="hero__button btn">
-              <i class="fa-brands fa-apple"></i> For Apple
-            </a>
-            <a href="https://www.android.com" class="hero__button btn">
-              <i class="fa-brands fa-android"></i> For Android
-            </a>
-          </div>
+        <div class="hero__container container">
+            <div class="hero__content">
+                <h1 class="hero__title">
+                    Your <span class="hero__title--primary">productivity</span> assistant
+                </h1>
+                <p class="hero__description">
+                    Boost your productivity and improve your health with Leno - the all-in-one app for developers and creators.
+                </p>
+                <div class="hero__buttons">
+                    <a href="#" class="hero__button btn"><i class="fa-brands fa-apple"></i> Apple</a>
+                    <a href="#" class="hero__button btn"><i class="fa-brands fa-android"></i> Android</a>
+                </div>
+            </div>
+            <div class="hero__image">
+                <img src="download (30).jpg" alt="Leno App" />
+            </div>
         </div>
-        <div class="hero__image">
-          <img src="download (30).jpg" alt="Leno App" />
-        </div>
-      </div>
     </header>
 
-    
+    <div class="video-wrapper">
+        <div class="video-container" onclick="togglePlay(this)">
+            <video id="myVideo" muted loop playsinline>
+                <source src="ab1692af1e2ad95d0425c52cd3be3106_720w.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
 
-    
-
-    <div class="modal" id="videoModal">
-      <div class="modal__content">
-        <span class="modal__close-button">&times;</span>
-        <iframe
-          src=""
-          frameborder="0"
-          id="videoPlayer"
-          width="560"
-          height="315"
-          frameborder="0"
-          allowfullscreen
-        ></iframe>
-      </div>
-    </div>
-
- <section class="preview" id="preview">
-  <div class="preview__container container">
-    <div class="preview__content">
-      <h2 class="preview__title">Preview</h2>
-      <p class="preview__description">
-        Take a sneak peek at Leno's sleek and intuitive interface:
-      </p>
-      <div class="preview__image-container">
-        <div class="preview__video-wrapper">
-          <img src="CapCut PC Pro Free Download - Unlocked Version With Premium Features _ 13_01_2026 _ Cao Cacao.jpg" alt="video thumbnail" />
-          
-          <button class="preview__video-button" id="videoButton">
-            <span class="preview__video-play-button">
-              <span></span>
-            </span>
-          </button>
+            <div class="play-overlay">
+                <div class="glow-ring"></div>
+                <div class="play-button">
+                    <div class="play-triangle"></div>
+                </div>
+            </div>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-     <footer class="footer">
-  <div class="footer__container container">
-    <div class="footer__about">
-      <h4 class="footer__title">About Leno</h4>
-      <p class="footer__description">
-        Leno is a mobile app that helps you stay focused and improve your
-        productivity. The app provides you with tools to set goals, track
-        your progress, and maintain a healthy work-life balance.
-      </p>
     </div>
 
-    <div class="footer__links">
-      <h4 class="footer__title">Quick Links</h4>
-      <ul class="footer__links-list">
-        <li class="footer__links-item">
-          <a href="index.html" class="footer__links-link"> Home </a>
-        </li>
-        <li class="footer__links-item">
-          <a href="features.html" class="footer__links-link"> Features </a>
-        </li>
-        <li class="footer__links-item">
-          <a href="screenshots.html" class="footer__links-link"> Preview </a>
-        </li>
-        <li class="footer__links-item">
-          <a href="details.html" class="footer__links-link"> Details </a>
-        </li>
-        <li class="footer__links-item">
-          <a href="download.html" class="footer__links-link"> Download </a>
-        </li>
-      </ul>
-    </div>
+    <footer class="footer">
+        <div class="footer__container container">
+            <div class="footer__about">
+                <h4 class="footer__title">About Leno</h4>
+                <p class="footer__description">
+                    Leno is a mobile app that helps you stay focused and improve your productivity through advanced goal tracking.
+                </p>
+            </div>
+            <div class="footer__links">
+                <h4 class="footer__title">Quick Links</h4>
+                <ul class="footer__links-list">
+                    <li class="footer__links-item"><a href="#" class="footer__links-link">Home</a></li>
+                    <li class="footer__links-item"><a href="#" class="footer__links-link">Features</a></li>
+                    <li class="footer__links-item"><a href="#" class="footer__links-link">Download</a></li>
+                </ul>
+            </div>
+            <div class="footer__social">
+                <a href="#" class="footer__social-link"><i class="fa-brands fa-youtube fa-2x"></i></a>
+                <a href="#" class="footer__social-link"><i class="fa-brands fa-instagram fa-2x"></i></a>
+            </div>
+        </div>
+    </footer>
 
-    <div class="footer__social">
-      <a href="https://youtube.com/lenoapp" class="footer__social-link" target="_blank" rel="noopener noreferrer">
-        <i class="fa-brands fa-youtube fa-3x"></i>
-      </a>
-      <a href="https://twitter.com/lenoapp" class="footer__social-link" target="_blank" rel="noopener noreferrer">
-        <i class="fa-brands fa-twitter fa-3x"></i>
-      </a>
-      <a href="https://instagram.com/lenoapp" class="footer__social-link" target="_blank" rel="noopener noreferrer">
-        <i class="fa-brands fa-instagram fa-3x"></i>
-      </a>
-      <a href="https://facebook/company/lenoapp" class="footer__social-link" target="_blank" rel="noopener noreferrer">
-        <i class="fa-brands fa-facebook fa-3x"></i>
-      </a>
-    </div>
-  </div>
-</footer>
-    
-
-     
+    <script>
+        function togglePlay(container) {
+            const video = container.querySelector('video');
+            if (video.paused) {
+                video.play();
+                container.classList.add('is-playing');
+            } else {
+                video.pause();
+                container.classList.remove('is-playing');
+            }
+        }
+    </script>
+</body>
+</html>
